@@ -6,8 +6,6 @@
 #   D:  what they contributed, and where the record of it is
 #
 # ci/git-identity.sh reads the E: lines: an address recorded here passes the push
-# guard, and patuh's identity check allows it too. The push that lands a
-# contribution records its author here on its own
-# (.github/workflows/contributors.yml), so recording a contributor is part of
-# accepting their work and nobody has to remember it. An empty list means every
-# commit here is the maintainer's.
+# guard, and patuh's identity check allows it too. How a new contributor is
+# recorded, and why it happens before the merge, is "Adding a contributor" in
+# CONTRIBUTING.md. An empty list means every commit here is the maintainer's.
