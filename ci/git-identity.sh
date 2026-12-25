@@ -157,6 +157,14 @@ GIT_IDENTITY_ALLOWED=$(
 GIT_IDENTITY_ALLOWED=$(printf '%s\n' "$GIT_IDENTITY_ALLOWED" | tr '\n' ' ')
 unset _top _maintainers _contributors _address _why
 
+# A caller that only wants the lists and the shape test, and reads the
+# identities itself, sets GIT_IDENTITY_QUERY=1: CI checks commits that are
+# already written, and a hook reads what git is about to write, so neither may
+# have its git identity set out from under it. Everything above still applies.
+if [ "${GIT_IDENTITY_QUERY:-}" = "1" ]; then
+    return 0 2>/dev/null || exit 0
+fi
+
 export GIT_AUTHOR_NAME="$GIT_IDENTITY_NAME"
 export GIT_AUTHOR_EMAIL="$GIT_IDENTITY_EMAIL"
 export GIT_COMMITTER_NAME="$GIT_IDENTITY_NAME"
