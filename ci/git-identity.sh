@@ -57,6 +57,13 @@ GIT_IDENTITY_ALSO="${GIT_IDENTITY_NAME}@users.noreply.github.com"
 # somebody's detail.
 GIT_IDENTITY_PLATFORM_SENDER="noreply"
 GIT_IDENTITY_PLATFORM_EMAIL="${GIT_IDENTITY_PLATFORM_SENDER}@github.com"
+# GitHub's other sender, the one a workflow's own commit carries when it writes
+# through the API: "GitHub Actions Bot", on the platform's domain. A repository
+# had one and the checks disagreed about it (kembang, ai-response/issue-7,
+# 2026-12-22), so both senders are named in one place here.
+GIT_IDENTITY_ACTIONS_SENDER="actions"
+GIT_IDENTITY_ACTIONS_EMAIL="${GIT_IDENTITY_ACTIONS_SENDER}@github.com"
+GIT_IDENTITY_PLATFORM_SENDERS="$GIT_IDENTITY_PLATFORM_EMAIL $GIT_IDENTITY_ACTIONS_EMAIL"
 
 # The one shape test both this file and ci/push.sh ask: is this identity the
 # maintainer rather than a contributor? It prints why when it is and exits 0,
