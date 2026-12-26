@@ -39,7 +39,7 @@ Generated from [conventions.json](https://github.com/irvan-putra/patuh/blob/main
 
 Four lines at the top, then the detail:
 
-```
+```text
 Type: bug
 From: where this came from, with the date
 Why later: what has to happen first, or Standalone: yes
